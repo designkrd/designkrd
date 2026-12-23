@@ -1,0 +1,32 @@
+---
+interface Props {
+  size?: number | string;
+  class?: string;
+}
+
+const { size = 24, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 100 92"
+  stroke="currentColor"
+  stroke-width="8"
+  aria-hidden="true"
+>
+  <line class="line first" x1="0" y1="10" x2="100" y2="10"></line>
+  <line class="line cross" x1="0" y1="46" x2="100" y2="46"></line>
+  <line class="line second" x1="0" y1="82" x2="100" y2="82"></line>
+</svg>
+
+<style>
+  .line {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
+</style>

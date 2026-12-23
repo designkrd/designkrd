@@ -1,0 +1,262 @@
+---
+import ExternalLink from "../../icons/ExternalLink.astro";
+import Facebook from "../../icons/Facebook.astro";
+import Instagram from "../../icons/Instagram.astro";
+import LinkedIn from "../../icons/LinkedIn.astro";
+import Telegram from "../../icons/Telegram.astro";
+import Threads from "../../icons/Threads.astro";
+import TikTok from "../../icons/TikTok.astro";
+import WhatsApp from "../../icons/WhatsApp.astro";
+import X from "../../icons/X.astro";
+import YouTube from "../../icons/YouTube.astro";
+
+interface Props {
+  brand: string;
+  columns?: FooterLink[][];
+  socials?: SocialLink[];
+  reachLinks?: FooterLink[];
+  credits?: Credit[];
+  copyright?: string;
+  legalLinks?: FooterLink[];
+}
+
+type FooterLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+type SocialLink = {
+  label: string;
+  href: string;
+  icon: keyof typeof icons;
+};
+
+type Credit = {
+  title: string;
+  name: string;
+  href: string;
+};
+
+const icons = {
+  facebook: Facebook,
+  youtube: YouTube,
+  instagram: Instagram,
+  x: X,
+  tiktok: TikTok,
+  linkedin: LinkedIn,
+  telegram: Telegram,
+  whatsapp: WhatsApp,
+  threads: Threads,
+};
+
+const {
+  brand,
+  columns = [],
+  socials = [],
+  reachLinks = [],
+  credits = [],
+  copyright,
+  legalLinks = [],
+} = Astro.props;
+---
+
+<footer class="footer">
+  <div class="container">
+    <a class="brand" href="/">{brand}</a>
+
+    {columns.map((links: FooterLink[]) => (
+      <ul class="links">
+        {links.map((l: FooterLink) => (
+          <li>
+            <a
+              href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noopener noreferrer" : undefined}
+            >
+              {l.label}
+              {l.external && <ExternalLink />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))}
+
+    <div class="reach">
+      <h2>Reach us</h2>
+
+      <ul class="socials">
+        {socials.map((s: SocialLink) => {
+          const Icon = icons[s.icon];
+          return (
+            <li>
+              <a href={s.href} aria-label={s.label}>
+                <Icon size={20} />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <ul class="reach-links">
+        {reachLinks.map((l: FooterLink) => (
+          <li>
+            <a
+              href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noopener noreferrer" : undefined}
+            >
+              {l.label}
+              {l.external && <ExternalLink />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="bottom">
+      {copyright && <p class="copyright">{copyright}</p>}
+
+      <ul class="legal">
+        {legalLinks.map((l: FooterLink) => (
+          <li>
+            <a
+              href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noopener noreferrer" : undefined}
+            >
+              {l.label}
+              {l.external && <ExternalLink />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="credits">
+      {credits.map((c: Credit) => (
+        <li>
+          <span>{c.title}</span>
+          <a href={c.href}>{c.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: #1b1b1b;
+    color: #fff;
+    font-size: 14px;
+
+    & ul {
+      list-style: none;
+    }
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    & .container {
+      display: grid;
+      gap: 32px;
+      max-width: 1000px;
+      margin-inline: auto;
+      padding: 40px 20px;
+    }
+
+    & .brand {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    & .links,
+    & .reach-links,
+    & .legal {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    & .reach {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      & h2 {
+        font-size: 14px;
+        font-weight: 500;
+      }
+    }
+
+    & .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+    }
+
+    & .copyright {
+      margin-bottom: 8px;
+      color: #9b9b9b;
+    }
+
+    & .legal {
+      flex-flow: row wrap;
+      gap: 8px 24px;
+    }
+
+    & .credits {
+      display: flex;
+      gap: 40px;
+      white-space: nowrap;
+
+      & li {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      & .container {
+        grid-template-columns: 200px 1fr 300px;
+        grid-template-areas:
+          "brand brand brand"
+          "col1 col2 reach"
+          "bottom bottom credits";
+        column-gap: 0;
+      }
+
+      & .brand {
+        grid-area: brand;
+      }
+
+      & .links:nth-of-type(1) {
+        grid-area: col1;
+      }
+
+      & .links:nth-of-type(2) {
+        grid-area: col2;
+      }
+
+      & .reach {
+        grid-area: reach;
+      }
+
+      & .socials {
+        max-width: 260px;
+      }
+
+      & .bottom {
+        grid-area: bottom;
+      }
+
+      & .credits {
+        grid-area: credits;
+      }
+    }
+  }
+</style>

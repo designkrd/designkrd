@@ -1,0 +1,88 @@
+---
+import ChevronDown from "../../icons/ChevronDown.astro";
+
+interface Props {
+  accordions: Accordion[];
+}
+
+type Accordion = {
+  title: string;
+  content: string;
+};
+
+const { accordions } = Astro.props;
+const groupName = `accordion-${crypto.randomUUID()}`;
+---
+
+<div class="accordion">
+  {accordions.map((a: Accordion) => (
+    <details class="accordion-item" name={groupName}>
+      <summary class="accordion-summary">
+        <span>{a.title}</span>
+        <ChevronDown class="accordion-icon" size={24} />
+      </summary>
+      <div class="accordion-content">
+        <p>{a.content}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .accordion {
+    display: flex;
+    flex-direction: column;
+
+    & .accordion-item {
+      interpolate-size: allow-keywords;
+      border: none;
+      padding: 5px 0;
+
+      &[open] {
+        &::details-content {
+          block-size: auto;
+        }
+
+        & .accordion-icon {
+          transform: scaleY(-1);
+        }
+      }
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        margin-top: 5px;
+        transition:
+          block-size 0.3s ease,
+          content-visibility 0.3s ease allow-discrete;
+      }
+    }
+
+    & .accordion-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      color: var(--color-primary);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      & .accordion-icon {
+        color: var(--color-primary);
+        transition: transform 0.2s ease;
+      }
+    }
+
+    & .accordion-content {
+      display: flow-root;
+      font-size: 16px;
+
+      & p {
+        margin: 0;
+      }
+    }
+  }
+</style>

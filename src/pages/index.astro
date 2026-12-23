@@ -1,8 +1,11 @@
 ---
+import Footer from "../components/parts/Footer.astro";
+import Header from "../components/parts/Header.astro";
+import Accordion from "../components/ui/Accordion.astro";
 import "../styles/global.css";
 ---
 
-<html lang="en" dir="ltr" class="antialiased">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,12 +13,101 @@ import "../styles/global.css";
     <title>Design.KRD</title>
   </head>
   <body>
-    <h1>content</h1>
-    <p>
-      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
-      libero at perspiciatis dolore aperiam, facilis iste praesentium iure
-      eveniet aliquid tempore fugiat porro neque quibusdam est ex deserunt
-      adipisci molestiae.
-    </p>
+    <Header
+      brand="Design.KRD"
+      links={[
+        { label: "Home", href: "/" },
+        { label: "System Design", href: "/" },
+        { label: "About", href: "/" },
+      ]}
+    />
+    <main>
+      <section>
+        <h1>content</h1>
+        <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
+          libero at perspiciatis dolore aperiam, facilis iste praesentium iure
+          eveniet aliquid tempore fugiat porro neque quibusdam est ex deserunt
+          adipisci molestiae.
+        </p>
+      </section>
+      <hr />
+
+      <section>
+        <h2>Accordion TEST</h2>
+
+        <Accordion
+          accordions={[
+            {
+              title: "Accordion 1",
+              content:
+                "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque velit assumenda facilis molestias, itaque qui voluptatum labore a.",
+            },
+            {
+              title: "Accordion 2",
+              content:
+                "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque velit assumenda facilis molestias, itaque qui voluptatum labore a.",
+            },
+            {
+              title: "Accordion 3",
+              content:
+                "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque velit assumenda facilis molestias, itaque qui voluptatum labore a.",
+            },
+            {
+              title: "Accordion 4",
+              content:
+                "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque velit assumenda facilis molestias, itaque qui voluptatum labore a.",
+            },
+          ]}
+        />
+      </section>
+    </main>
+    <Footer
+      brand="Design.KRD"
+      columns={[
+        [
+          { label: "Budget", href: "/" },
+          { label: "National Day Rally", href: "/" },
+          { label: "Stop Vaping", href: "/" },
+          { label: "Explainers", href: "/" },
+          { label: "Features", href: "/" },
+          { label: "Factually", href: "/", external: true },
+        ],
+        [
+          { label: "About us", href: "/" },
+          { label: "Together, for Better", href: "/", external: true },
+          {
+            label: "Whole-of-Government Performance Portal",
+            href: "/",
+            external: true,
+          },
+        ],
+      ]}
+      socials={[
+        { label: "Facebook", href: "/", icon: "facebook" },
+        { label: "YouTube", href: "/", icon: "youtube" },
+        { label: "Instagram", href: "/", icon: "instagram" },
+        { label: "X", href: "/", icon: "x" },
+        { label: "TikTok", href: "/", icon: "tiktok" },
+        { label: "LinkedIn", href: "/", icon: "linkedin" },
+        { label: "Telegram", href: "/", icon: "telegram" },
+        { label: "WhatsApp", href: "/", icon: "whatsapp" },
+        { label: "Threads", href: "/", icon: "threads" },
+      ]}
+      reachLinks={[
+        { label: "Contact", href: "/" },
+        { label: "Feedback", href: "/", external: true },
+      ]}
+      credits={[
+        { title: "Made with", name: "isomer", href: "/" },
+        { title: "Built by", name: "Open Government Products", href: "/" },
+      ]}
+      copyright="© 2026 Design.KRD"
+      legalLinks={[
+        { label: "Report Vulnerability", href: "/", external: true },
+        { label: "Privacy", href: "/" },
+        { label: "Terms of Use", href: "/" },
+      ]}
+    />
   </body>
 </html>
